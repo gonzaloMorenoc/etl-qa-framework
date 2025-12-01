@@ -1,0 +1,32 @@
+test_name: "Validación Financiera - Delta Lake & DQ"
+description: "Valida source (con reglas DQ) contra target"
+
+source:
+  format: "csv"  # Podrías cambiar a 'delta' y probar Time Travel
+  path: "data/raw_transactions.csv" # O "s3a://mi-bucket/raw/data"
+  # version_as_of: 2  <-- Para probar Time Travel si fuera Delta
+
+# Referencia al contrato de datos
+data_contract: "contracts/fact_transactions.json"
+
+# --- NUEVA SECCIÓN: DATA QUALITY GATES ---
+dq_rules:
+  - type: "not_null"
+    column: "tx_id"
+  - type: "values_in_set"
+    column: "status"
+    values: ["COMPLETED", "REJECTED", "PENDING"]
+  - type: "between"
+    column: "amount"
+    min: 0
+    max: 1000000
+
+target:
+  table_name: "fact_transactions"
+  key_columns: ["tx_id"]
+
+transformation_logic:
+  filter_rule: "status != 'REJECTED'"
+
+expected_behavior:
+  allow_schema_drift: true

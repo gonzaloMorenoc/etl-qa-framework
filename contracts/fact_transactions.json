@@ -1,0 +1,21 @@
+{
+    "contract_name": "fact_transactions_schema_v1",
+    "columns": [
+        {
+            "name": "tx_id",
+            "type": "string",
+            "required": true
+        },
+        {
+            "name": "amount",
+            "type": "string",
+            "required": true
+        },
+        {
+            "name": "status",
+            "type": "string",
+            "required": true
+        }
+    ],
+    "strict": true
+}

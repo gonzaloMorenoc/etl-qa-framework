@@ -1,0 +1,35 @@
+version: '3.8'
+services:
+  postgres-target:
+    image: postgres:15-alpine
+    container_name: etl_target_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: datawarehouse
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U admin -d datawarehouse" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # --- NUEVO: Observabilidad ---
+  influxdb:
+    image: influxdb:1.8
+    container_name: etl_metrics_db
+    environment:
+      - INFLUXDB_DB=etl_qa_metrics
+      - INFLUXDB_ADMIN_USER=admin
+      - INFLUXDB_ADMIN_PASSWORD=admin
+    ports:
+      - "8086:8086"
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: etl_dashboard
+    ports:
+      - "3000:3000"
+    links:
+      - influxdb
