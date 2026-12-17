@@ -56,7 +56,7 @@ etl-qa-framework/
 1.  **Clonar el repositorio y crear entorno virtual:**
 
     ```bash
-    git clone <repo-url>
+    git clone https://github.com/gonzaloMorenoc/etl-qa-framework.git
     cd etl-qa-framework
     python -m venv .venv
     source .venv/bin/activate
